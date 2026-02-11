@@ -25,6 +25,9 @@ npm run nats:publish
 
 NATS makes RPC (Remote Procedure Call) easy. A requester sends a message and waits for a response.
 
+> [!NOTE]
+> For a deep dive into the code flow and how request/response works under the hood, see the [NATS Request-Reply Explanation](file:///Users/sudip/.gemini/antigravity/brain/2af74bcf-c0e1-4684-a2e8-54807abbb198/nats_request_response_explanation.md) artifact.
+
 ### Try it:
 Run the following command:
 ```bash
