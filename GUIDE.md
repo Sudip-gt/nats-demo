@@ -36,7 +36,7 @@ npm run nats:request
 
 **What happens:**
 - Three requests are sent.
-- `greet.joe` and `greet.sue` have responders and return successes.
+- `greet.anu` and `greet.sammy` have responders and return successes.
 - `greet.bob` has **no responder**, demonstrating how NATS handles missing services (Error 503).
 
 ---

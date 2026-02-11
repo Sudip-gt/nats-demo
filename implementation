@@ -24,7 +24,7 @@ Behavior: Publishes numbers 0-9 to numbers subject.
 Verification: Multiple subscribers (Subscriber 1 & 2) process messages in a distributed manner. Logs show "Received X -> Converted to Y".
 Request-Reply
 Endpoint: GET /nats/request
-Behavior: Sends requests to greet.joe, greet.sue, and greet.bob.
+Behavior: Sends requests to greet.anu, greet.sammy, and greet.bob.
 Fault Awareness: Requests to greet.bob (offline) correctly catch the "No Responders" error (code 503).
 Authorization
 Endpoint: GET /nats/auth

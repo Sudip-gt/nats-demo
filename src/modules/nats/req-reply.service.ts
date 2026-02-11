@@ -29,19 +29,19 @@ export class ReqReplyService implements OnModuleInit {
 
         const sc = StringCodec();
 
-        // Responder: Joe
+        // Responder: anu
         (async () => {
-            console.log('Responder Joe listening for "greet.joe"');
-            for await (const m of nc.subscribe('greet.joe')) {
-                m.respond(sc.encode('Hello from Joe!'));
+            console.log('Responder Anu listening for "greet.anu"');
+            for await (const m of nc.subscribe('greet.anu')) {
+                m.respond(sc.encode('Hello from Anu!'));
             }
         })();
 
-        // Responder: Sue
+        // Responder: sammy
         (async () => {
-            console.log('Responder Sue listening for "greet.sue"');
-            for await (const m of nc.subscribe('greet.sue')) {
-                m.respond(sc.encode('Hi there, I am Sue!'));
+            console.log('Responder Sammy listening for "greet.sammy"');
+            for await (const m of nc.subscribe('greet.sammy')) {
+                m.respond(sc.encode('Hi there, I am Sammy!'));
             }
         })();
 
@@ -64,7 +64,7 @@ export class ReqReplyService implements OnModuleInit {
 
         console.log('--- NATS Request-Reply Demo ---');
 
-        const subjects = ['greet.joe', 'greet.sue', 'greet.bob'];
+        const subjects = ['greet.anu', 'greet.sammy', 'greet.bob'];
 
         for (const subject of subjects) {
             try {
