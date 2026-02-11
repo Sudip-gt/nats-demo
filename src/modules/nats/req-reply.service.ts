@@ -10,41 +10,50 @@ export class ReqReplyService implements OnModuleInit {
     async onModuleInit() {
         await this.natsManager.waitForConnection();
         this.setupResponders();
-        // Trigger the demo automatically as requested
-        setTimeout(() => this.triggerDemo(), 1000);
+        // Removed auto-trigger to allow manual/CLI execution
     }
 
+    /**
+     * NATS Request-Reply Pattern
+     * 
+     * Responders subscribe to a subject and use m.respond() to send a reply
+     * back to the requester's unique inbox subject.
+     */
     private setupResponders() {
         console.log('Setting up responders...');
         const nc = this.natsManager.getConnection();
         if (!nc) {
-            console.error('ReqReplyService: NATS connection is undefined during setupResponders');
+            console.error('ReqReplyService: NATS connection is undefined');
             return;
         }
-        console.log('ReqReplyService: Connection found, creating responders...');
 
         const sc = StringCodec();
 
-        // Responder 1: Joe
+        // Responder: Joe
         (async () => {
-            console.log('Responder started for "greet.joe"');
+            console.log('Responder Joe listening for "greet.joe"');
             for await (const m of nc.subscribe('greet.joe')) {
                 m.respond(sc.encode('Hello from Joe!'));
             }
         })();
 
-        // Responder 2: Sue
+        // Responder: Sue
         (async () => {
-            console.log('Responder started for "greet.sue"');
+            console.log('Responder Sue listening for "greet.sue"');
             for await (const m of nc.subscribe('greet.sue')) {
                 m.respond(sc.encode('Hi there, I am Sue!'));
             }
         })();
 
-        // Responder 3: Bob (Simulating offline - no listener here)
-        // Intentionally omitted to demonstrate "no responders"
+        // Note: No responder is set up for 'greet.bob' to demonstrate timeouts/503s.
     }
 
+    /**
+     * NATS Request with Timeout
+     * 
+     * Requester sends a message and waits for a response.
+     * If no one is listening, NATS may return a '503 No Responders' error.
+     */
     async triggerDemo() {
         const nc = this.natsManager.getConnection();
         if (!nc) {
@@ -53,20 +62,21 @@ export class ReqReplyService implements OnModuleInit {
         }
         const sc = StringCodec();
 
-        console.log('--- Starting Request-Reply with Fault Awareness Demo ---');
+        console.log('--- NATS Request-Reply Demo ---');
 
         const subjects = ['greet.joe', 'greet.sue', 'greet.bob'];
 
         for (const subject of subjects) {
             try {
-                console.log(`Sending request to "${subject}"...`);
+                console.log(`\nRequesting "${subject}"...`);
+                // request() returns a promise that resolves with the response message
                 const response = await nc.request(subject, sc.encode(''), { timeout: 1000 });
-                console.log(`Received response from "${subject}": ${sc.decode(response.data)}`);
+                console.log(`SUCCESS: Received "${sc.decode(response.data)}"`);
             } catch (err) {
                 if (err.code === '503') {
-                    console.error(`Caught "No Responders" error for "${subject}": The service is offline or unreachable.`);
+                    console.error(`ERROR: "503 No Responders" for "${subject}". (Service is offline)`);
                 } else {
-                    console.error(`Error requesting "${subject}":`, err.message);
+                    console.error(`ERROR: Request to "${subject}" failed:`, err.message);
                 }
             }
         }

@@ -21,9 +21,24 @@
   <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
   [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
 
-## Description
+[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository, enhanced with NATS messaging patterns.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## 🚀 Learn NATS
+Check out [GUIDE.md](file:///Users/sudip/PROJECTS/personal-project/nats-demo/GUIDE.md) for a step-by-step tutorial on how NATS works in this project.
+
+### Run NATS Demos Independently
+You can run specific NATS patterns without starting the full web server:
+
+```bash
+# Pub/Sub with Load Balancing
+$ npm run nats:publish
+
+# Request-Reply Pattern
+$ npm run nats:request
+
+# Authorization Concepts
+$ npm run nats:auth
+```
 
 ## Project setup
 
