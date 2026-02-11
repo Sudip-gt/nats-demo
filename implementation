@@ -1,0 +1,44 @@
+NATS Implementation Walkthrough
+Overview
+Implemented three NATS scenarios using the nats package within a NestJS module.
+
+Load-Balanced Task Processing: 
+IteratorService
+Request-Reply with Fault Awareness: 
+ReqReplyService
+Subject-Based Authorization: 
+AuthDemoService
+Verification
+1. Build and Connection
+Installed nats using pnpm.
+Verified build success: npm run build.
+Implemented 
+waitForConnection()
+ to ensure reliable startup sequence.
+2. Manual Verification
+The application starts successfully on port 3000. Endpoints are exposed to trigger demos manually:
+
+Load Balancing
+Endpoint: GET /nats/publish
+Behavior: Publishes numbers 0-9 to numbers subject.
+Verification: Multiple subscribers (Subscriber 1 & 2) process messages in a distributed manner. Logs show "Received X -> Converted to Y".
+Request-Reply
+Endpoint: GET /nats/request
+Behavior: Sends requests to greet.joe, greet.sue, and greet.bob.
+Fault Awareness: Requests to greet.bob (offline) correctly catch the "No Responders" error (code 503).
+Authorization
+Endpoint: GET /nats/auth
+Behavior: Logs a conceptual demonstration of subject-based permissions.
+Key Changes
+New Module: 
+src/modules/nats/nats.module.ts
+Connection Manager: 
+src/modules/nats/nats-connection-manager.ts
+ handles connection lifecycle.
+Services: Dedicated services for each scenario.
+Fix: Added 
+waitForConnection
+ to prevent startup race conditions.
+
+Comment
+⌥⌘M
